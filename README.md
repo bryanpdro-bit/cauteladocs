@@ -64,3 +64,5 @@ The browser edition has a 40 MiB input limit, 60 PDF pages, 16 million pixels pe
 Local build: install Node 22.13+, then run `npm install --omit=optional --ignore-scripts`, `npm test`, and `npm run build`. Serve `dist/` locally with a static HTTP server, e.g. `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. The static deployment bundles the pinned PDF.js (Apache-2.0) and associated resource files without external CDNs. Its LICENSE is shipped with the bundle. GitHub Actions deploys the result to Pages. The desktop edition is unchanged.
 
 En español: selecciona un PDF o imagen, dibuja rectángulos, revisa las páginas y exporta. Todo el procesamiento se realiza en el dispositivo. Reabre y comprueba la copia antes de compartirla.
+
+For branch-based Pages hosting, the repository also includes the generated PDF.js distribution in `web/vendor/` (see its bundled license and notices). The build command regenerates these resources from the pinned dependency; the CMaps and standard fonts are packed into two local modules and loaded on demand. The same browser UI is available at the root and under `/web/` on branch-based hosting.

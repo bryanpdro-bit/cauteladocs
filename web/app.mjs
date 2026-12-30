@@ -1,5 +1,6 @@
 import {buildPDF,maskPixels,validateRect} from "./pdf-export.mjs";
 const $=id=>document.getElementById(id),status=s=>$("status").textContent=s;
+import {PackedBinaryDataFactory} from "./pdf-assets.mjs";
 const MAX_BYTES=40*1024*1024,MAX_PIXELS=16_000_000,MAX_TOTAL_PIXELS=160_000_000;
 let pdfjsPromise=null,source=null,pageIndex=0,masks=[],reviewed=new Set(),busy=false,base=null,drag=null;
 async function pdfjs(){if(!pdfjsPromise)pdfjsPromise=import("./vendor/pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc=new URL("./vendor/pdf.worker.min.mjs",import.meta.url).href;return m;});return pdfjsPromise;}
@@ -37,7 +38,7 @@ async function open(file){
    const b=new Uint8Array(await file.slice(0,16).arrayBuffer());
    if(new TextDecoder().decode(b).startsWith("%PDF-")){
      const lib=await pdfjs();
-     const task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false,
+     const task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false,useWorkerFetch:false,BinaryDataFactory:PackedBinaryDataFactory,
        cMapUrl:new URL("./vendor/cmaps/",import.meta.url).href,cMapPacked:true,standardFontDataUrl:new URL("./vendor/standard_fonts/",import.meta.url).href,wasmUrl:new URL("./vendor/wasm/",import.meta.url).href,iccUrl:new URL("./vendor/iccs/",import.meta.url).href,maxImageSize:MAX_PIXELS});
      let doc;try{doc=await task.promise;}catch(e){await task.destroy().catch(()=>{});throw e;}
      if(doc.numPages<1||doc.numPages>60){await doc.destroy();throw new Error("PDF de más de 60 páginas");}
