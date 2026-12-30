@@ -1,0 +1,15 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);
+const packagePath=require.resolve("pdfjs-dist/package.json"),src=path.dirname(packagePath),dist=path.resolve("dist"),target=path.join(dist,"vendor");
+const pkg=JSON.parse(await fs.readFile(packagePath,"utf8"));
+const expected=JSON.parse(await fs.readFile(new URL("./package.json",import.meta.url),"utf8")).dependencies["pdfjs-dist"];
+if(pkg.version!==expected)throw new Error("Unexpected PDF.js version");
+await fs.rm(dist,{recursive:true,force:true});await fs.mkdir(target,{recursive:true});
+for(const f of ["index.html","app.mjs","pdf-export.mjs","style.css"])await fs.copyFile(path.join("web",f),path.join(dist,f));
+for(const f of ["pdf.min.mjs","pdf.worker.min.mjs"])await fs.copyFile(path.join(src,"build",f),path.join(target,f));
+for(const d of ["cmaps","standard_fonts","wasm","iccs"])await fs.cp(path.join(src,d),path.join(target,d),{recursive:true});
+await fs.copyFile(path.join(src,"LICENSE"),path.join(target,"LICENSE-PDFJS"));
+await fs.copyFile("LICENSE",path.join(dist,"LICENSE"));
+console.log("Built CautelaDocs web with PDF.js "+pkg.version);

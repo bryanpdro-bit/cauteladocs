@@ -1,0 +1,10 @@
+{
+ "name":"cauteladocs-web",
+ "version":"0.2.0",
+ "private":true,
+ "type":"module",
+ "license":"AGPL-3.0-only",
+ "scripts":{"build":"node build-web.mjs","test":"node --test web/test.mjs"},
+ "dependencies":{"pdfjs-dist":"5.6.205"},
+ "engines":{"node":">=22.13.0"}
+}

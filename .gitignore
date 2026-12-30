@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 *.apk
 *.pdf
+dist/
+node_modules/

@@ -2,7 +2,7 @@
 
 **Redact the copy, not just the appearance.** — **Oculta datos de verdad, no solo visualmente.**
 
-CautelaDocs v0.1.0 is an experimental **offline desktop tool** for Windows, macOS and Linux. It rebuilds PDFs from newly rendered, masked images, instead of leaving the original text or objects beneath a black rectangle.
+CautelaDocs v0.1.0 introduced an experimental **offline desktop tool** for Windows, macOS and Linux. It rebuilds PDFs from newly rendered, masked images, instead of leaving the original text or objects beneath a black rectangle.
 
 ## Quick start / Inicio rápido
 
@@ -54,3 +54,13 @@ Synthetic fixtures check pixel replacement, missing selectable text, attachment 
 - Wider PDF fixtures, performance and security review.
 
 See [SECURITY.md](SECURITY.md). Contributions with fictitious test files are welcome. Licensed under AGPL-3.0; see [LICENSE](LICENSE).
+
+## Browser edition / Versión web (v0.2.0)
+
+[Open CautelaDocs in your browser](https://bryanpdro-bit.github.io/cauteladocs/). Select a PDF, PNG, JPG, or WebP, mask the sensitive areas visually, mark each page reviewed, and export a fresh image-only PDF or single-page PNG. No Python or account is required for the hosted version. Rendering and export run on the device. The page retrieves its own static scripts, PDF.js worker, fonts, and decoding assets from the same origin; the app does not send the selected document or its text to a server.
+
+The browser edition has a 40 MiB input limit, 60 PDF pages, 16 million pixels per page and a cumulative 160 million rendered pixels during PDF export. Animated/special image formats should not be used (the browser may render only the first frame). No OCR, private-data auto-detection, password-protected PDFs, or preservation of selectable text, links, forms or signatures. Review for rendering accuracy and unmasked visible information before sharing. JPEG encoding of freshly rendered/masked pixels is used for PDF export; use PNG for a lossless one-page copy. File contents may still be accessible to a compromised browser or OS.
+
+Local build: install Node 22.13+, then run `npm install --omit=optional --ignore-scripts`, `npm test`, and `npm run build`. Serve `dist/` locally with a static HTTP server, e.g. `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. The static deployment bundles the pinned PDF.js (Apache-2.0) and associated resource files without external CDNs. Its LICENSE is shipped with the bundle. GitHub Actions deploys the result to Pages. The desktop edition is unchanged.
+
+En español: selecciona un PDF o imagen, dibuja rectángulos, revisa las páginas y exporta. Todo el procesamiento se realiza en el dispositivo. Reabre y comprueba la copia antes de compartirla.
